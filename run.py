@@ -342,6 +342,8 @@ def oos():
         df[f"{s}_exp_edge_bps"] = df[f"{s}_exp_bps"] - df[f"{s}_base_exp_bps"]
     df["oos_status"] = df.apply(status, axis=1)
     df["cost_fragile"] = df["OOS_exp_bps_2x"] <= 0
+    # held AND better than buying on random days with the same exit, on both win rate and profit per trade
+    df["beat_baseline"] = (df.oos_status == "held") & (df.OOS_wr_edge > 0) & (df.OOS_exp_edge_bps > 0)
     # Deflated Sharpe: N = every candidate; V estimated from a random sample of candidates' OOS daily Sharpe
     live = allc[allc.trades >= 2]
     by_t = group_rules(live.sample(min(20_000, len(live)), random_state=7))
@@ -349,9 +351,8 @@ def oos():
         res = pool.map(detail, [(t, pls[t], rules, bnd) for t, rules in by_t.items()])
     v_sr = np.array([r["OOS__sr_d"] for rs in res for r in rs if np.isfinite(r.get("OOS__sr_d", np.nan))])
     sr0 = E.dsr_threshold(v_sr, N_EXPECTED)  # variance estimated from a random 20,000 of the candidates
-    for s in ("IS", "OOS"):
-        df[f"{s}_dsr"] = [E.psr(r[f"{s}__sr_d"], sr0, r[f"{s}__n"], r[f"{s}__skew"], r[f"{s}__kurt"])
-                          if np.isfinite(r[f"{s}__sr_d"]) else np.nan for _, r in df.iterrows()]
+    df["OOS_dsr"] = [E.psr(r.OOS__sr_d, sr0, r.OOS__n, r.OOS__skew, r.OOS__kurt)
+                     if np.isfinite(r.OOS__sr_d) else np.nan for _, r in df.iterrows()]
     df.drop(columns=[c for c in df if "__" in c]).to_csv(OUT / "results.csv", index=False, float_format="%.5g")
     allc.drop(columns=["sd"]).to_csv(OUT / "all_candidates_oos.csv.gz", index=False, float_format="%.4g")
     import report

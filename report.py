@@ -40,8 +40,7 @@ def _frame(fig, title, sub):
 def wr_chart(df, path):
     fig, ax = plt.subplots(figsize=(10, 6.4))
     s = df[df.OOS_trades >= 20]
-    ax.scatter(s.IS_win_rate * 100, s.OOS_win_rate * 100, s=6, color=SERIES[0], alpha=0.25, edgecolor="none",
-               label="Published rule")
+    ax.scatter(s.IS_win_rate * 100, s.OOS_win_rate * 100, s=6, color=SERIES[0], alpha=0.25, edgecolor="none")
     ax.axhline(75, color=INK2, lw=0.9, ls=(0, (4, 3)))
     ax.axvline(75, color=AXIS, lw=0.9)
     held = (s.OOS_win_rate >= 0.75).mean()
@@ -49,7 +48,6 @@ def wr_chart(df, path):
                 va="top", fontsize=10, color=INK, weight="semibold")
     ax.set_xlabel("Win rate 2003-2014 (%), the period used to select")
     ax.set_ylabel("Win rate 2015-2026 (%), never seen when selecting")
-    ax.legend(loc="lower right", frameon=False, fontsize=9, labelcolor=INK2)
     fig.subplots_adjust(left=0.08, right=0.96, top=0.84, bottom=0.14)
     _frame(fig, "Every published rule won 75%+ of trades before 2015. After 2015:",
            "Each dot is one rule with at least 20 trades after 2015. The dashed line is the 75% bar.")
@@ -87,6 +85,7 @@ def payoff_chart(df, path):
     ax.plot(p, (100 - p) / p, color=INK2, lw=1.2, label="Break-even line")
     ax.set_yscale("log")
     ax.set_ylim(0.05, 10)
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
     ax.set_xlabel("Win rate 2015-2026 (%)")
     ax.set_ylabel("Average win / average loss (log scale)")
     ax.legend(loc="upper right", frameon=False, fontsize=9, labelcolor=INK2, markerscale=3)

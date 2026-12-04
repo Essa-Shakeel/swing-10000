@@ -1,0 +1,11 @@
+published,10000.0
+held,3179.0
+median_is_wr,0.7768595041322314
+median_oos_wr,0.7193613530228449
+share_pf_gt_1,0.8344
+cost_fragile,1998.0
+dsr_ge_95,0.0
+best_dsr,0.3296818012506867
+kept_oos_wr75,0.3384
+notkept_oos_wr75,0.20115483630655803
+m_share,0.2
