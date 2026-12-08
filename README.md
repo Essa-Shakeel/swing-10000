@@ -107,7 +107,7 @@ python run.py oos
 
 The in-sample pass tests all 851,220 rules, so expect a long run; it uses every CPU core.
 
-Sister projects: [Strategy Finale](https://github.com/Essa-Shakeel/strategy-finale) (one rule picked from all of them and tested on 2024-2026), [Quant 100](https://github.com/Essa-Shakeel/quant-100) and [Day Trade 1000](https://github.com/Essa-Shakeel/daytrade-1000).
+Sister projects: [Quant 100](https://github.com/Essa-Shakeel/quant-100) and [Day Trade 1000](https://github.com/Essa-Shakeel/daytrade-1000).
 
 ## Disclaimer
 
